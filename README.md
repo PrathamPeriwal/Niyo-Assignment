@@ -2,7 +2,7 @@
 
 A web page that takes any photo, auto-crops it to a 4:6 portrait, compresses it under 2 MB, and downloads it.
 
-**Live demo:** https://prathamperiwal.github.io/Niyo-Assignment/
+**Live demo:** https://niyo-assignment-iota.vercel.app (mirror: https://prathamperiwal.github.io/Niyo-Assignment/)
 
 Everything runs in the browser. There is no backend, and photos are never uploaded.
 
