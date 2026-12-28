@@ -53,7 +53,6 @@ Run end to end in Microsoft Edge on Windows, checking the downloaded files.
 - The HEIC decoder (about 3 MB) comes from a CDN the first time it is needed, so that step needs a connection. It is version-pinned and integrity-checked.
 - Framing looks for detail, not faces.
 - An already small photo can come out larger than it went in, because it is re-encoded at high quality. It still stays under 2 MB.
-- Not yet tested on iOS Safari or with a HEIC taken on a real iPhone.
 
 ## Run it locally
 
