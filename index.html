@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>FourSix: crop any photo to 4:6, under 2 MB</title>
+  <meta name="description" content="Upload any photo, get a 4:6 portrait JPEG under 2 MB. Runs entirely in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='2' width='20' height='28' rx='3' fill='%23b20710'/></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="./" class="brand" aria-label="FourSix, start over">FOURSIX</a>
+    <p>Your photo never leaves this device</p>
+  </header>
+
+  <main data-view="idle">
+    <section id="idle" class="view">
+      <div class="copy">
+        <h1><span>Any photo.</span><span>Four by six.</span></h1>
+        <p>Cropped to a portrait frame, squeezed under 2&nbsp;MB, ready to download. HEIC from your iPhone works too.</p>
+        <ol>
+          <li><b>1</b>Drop it in</li>
+          <li><b>2</b>Nudge the frame</li>
+          <li><b>3</b>Download</li>
+        </ol>
+      </div>
+      <label id="drop" class="poster">
+        <input id="input" type="file" accept="image/*,.heic,.heif">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V10m0 0-9 9m9-9 9 9M10 34v4h28v-4"/></svg>
+        <strong>Choose a photo</strong>
+        <small>or drag it anywhere, or paste</small>
+        <em>HEIC · JPG · PNG · WEBP · AVIF</em>
+      </label>
+    </section>
+
+    <section id="busy" class="view" aria-live="polite">
+      <div class="poster loader">
+        <div class="spinner"></div>
+        <p id="step">Reading file</p>
+      </div>
+    </section>
+
+    <section id="edit" class="view">
+      <div id="stage" tabindex="0" role="application" aria-label="Crop area. Drag or use arrow keys to move, plus and minus to zoom.">
+        <canvas id="preview"></canvas>
+        <div class="thirds"></div>
+      </div>
+
+      <aside>
+        <h2 id="name"></h2>
+        <p id="meta" class="muted"></p>
+
+        <div class="size" aria-live="polite">
+          <output id="size">…</output>
+          <span id="detail" class="muted"></span>
+          <div class="meter"><i id="fill"></i></div>
+          <div class="scale muted"><span>0</span><span>2 MB limit</span></div>
+        </div>
+        <p id="warn" class="warn" hidden></p>
+
+        <label class="zoom">
+          <span>Zoom</span>
+          <input id="zoom" type="range" min="1" max="4" step="0.01" value="1">
+        </label>
+
+        <div class="tools">
+          <button type="button" id="left">↺ Rotate left</button>
+          <button type="button" id="right">↻ Rotate right</button>
+          <button type="button" id="auto">Auto frame</button>
+        </div>
+
+        <figure>
+          <canvas id="mini"></canvas>
+          <figcaption class="muted">What gets kept. Click to move the frame.</figcaption>
+        </figure>
+
+        <div class="actions">
+          <button type="button" id="download" class="primary" disabled>Compressing…</button>
+          <button type="button" id="share" hidden>Share or save to Photos</button>
+          <button type="button" id="again">New photo</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" role="alert"></div>
+  <div id="veil" aria-hidden="true"><p>Drop to crop</p></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
